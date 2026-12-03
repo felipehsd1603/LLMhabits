@@ -1,0 +1,50 @@
+{
+  "name": "llmhabits",
+  "version": "0.1.0",
+  "description": "Mede os habitos de uso do Claude Code a partir das conversas locais: nota por dimensao (contexto, alcance, autonomia, constancia, entrega), o que melhorar e aviso de conversa longa. Vale para todos os projetos. Tudo fica na maquina.",
+  "author": {
+    "name": "Felipe Helison",
+    "url": "https://github.com/felipehsd1603"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "habitos",
+    "telemetria",
+    "tokens",
+    "contexto",
+    "custo"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/gancho.py\" inicio 2>/dev/null || python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/gancho.py\" inicio || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/gancho.py\" fim 2>/dev/null || python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/gancho.py\" fim || true",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/coletar.py\" --quieto 2>/dev/null || python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/coletar.py\" --quieto || true",
+            "timeout": 300,
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "homepage": "https://github.com/felipehsd1603/LLMhabits",
+  "repository": "https://github.com/felipehsd1603/LLMhabits"
+}

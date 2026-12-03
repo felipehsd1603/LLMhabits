@@ -1,0 +1,19 @@
+{
+  "name": "llmhabits",
+  "description": "LLMhabits: habitos de uso do Claude Code, medidos na propria maquina.",
+  "owner": {
+    "name": "Felipe Helison",
+    "url": "https://github.com/felipehsd1603"
+  },
+  "plugins": [
+    {
+      "name": "llmhabits",
+      "source": "./",
+      "description": "Nota de habitos de uso do Claude Code por dimensao, o que melhorar e aviso de conversa longa. Tudo local.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Felipe Helison"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_sobre": "Metas, pesos e recomendacoes do LLMhabits. Os valores sao pontos de partida definidos pelo autor ('referência'); ajustes locais aparecem como 'local'. Para ajustar na sua maquina sem editar o plugin, crie ~/.claude/llmhabits/metas.json com {\"metas\": {\"<id>\": valor}, \"pesos\": {...}}.",
+  "faixas": {"verde": 80, "amarelo": 60},
+  "pesos": {"contexto": 20, "alcance": 20, "autonomia": 25, "constancia": 15, "entrega": 20},
+  "fonte_pesos": "definidos pelo autor",
+  "dimensoes": {
+    "contexto": "Contexto",
+    "alcance": "Alcance",
+    "autonomia": "Autonomia",
+    "constancia": "Constância",
+    "entrega": "Entrega"
+  },
+  "aviso_contexto": {"limiar": 300000, "passo": 100000},
+  "metricas": [
+    {"id": "cache", "dimensao": "contexto", "nome": "Reaproveitamento de cache", "meta": 50, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Evite trocar de modelo no meio da conversa e pausas longas: o cache expira e o contexto inteiro é cobrado de novo."},
+    {"id": "contexto_longo", "dimensao": "contexto", "nome": "Respostas com contexto acima do limite", "meta": 20, "sentido": "menor", "unidade": "%", "fonte": "referência",
+     "dica": "Ao terminar um assunto, abra conversa nova ou use /compact. O aviso de conversa longa lembra na hora."},
+    {"id": "sessoes_curtas", "dimensao": "contexto", "nome": "Sessões com menos de 1 h", "meta": 80, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Uma tarefa por conversa: anote o próximo passo e recomece com o contexto limpo."},
+    {"id": "leitura_direcionada", "dimensao": "contexto", "nome": "Leitura direcionada (Read, Grep, Glob)", "meta": 40, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Peça busca e leitura de trechos em vez de colar arquivos inteiros ou despejar a saída inteira de um comando."},
+    {"id": "saida_entrada", "dimensao": "contexto", "nome": "Saída sobre entrada", "meta": 1.8, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Muito contexto para pouca entrega: conversa longa demais ou arquivos grandes carregados sem necessidade."},
+
+    {"id": "ferramentas_distintas", "dimensao": "alcance", "nome": "Ferramentas distintas usadas", "meta": 10, "sentido": "maior", "unidade": "", "fonte": "referência",
+     "dica": "Explore o que a plataforma oferece: skills, subagentes e conectores."},
+    {"id": "sessoes_subagente", "dimensao": "alcance", "nome": "Sessões com subagente", "meta": 20, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Delegue leitura pesada e buscas abertas a um subagente: só a conclusão volta para a conversa."},
+    {"id": "sessoes_skill", "dimensao": "alcance", "nome": "Sessões com skill", "meta": 10, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Tarefa que se repete vira skill: o passo a passo fica gravado e não precisa ser explicado de novo."},
+
+    {"id": "leitura_por_edicao", "dimensao": "autonomia", "nome": "Leituras por edição", "meta": 2.9, "sentido": "maior", "unidade": "x", "fonte": "referência",
+     "dica": "Peça para ler o arquivo, e onde ele é usado, antes de alterar."},
+
+    {"id": "dias_ativos", "dimensao": "constancia", "nome": "Dias ativos no período", "meta": 70, "sentido": "maior", "unidade": "%", "fonte": "referência",
+     "dica": "Uso regular consolida o hábito; uso esporádico não acumula aprendizado."},
+    {"id": "sequencia_dias", "dimensao": "constancia", "nome": "Sequência atual de dias", "meta": 5, "sentido": "maior", "unidade": " dias", "fonte": "referência",
+     "dica": ""},
+
+    {"id": "custo_sessao", "dimensao": "entrega", "nome": "Custo equivalente por sessão", "meta": 5, "sentido": "menor", "unidade": "US$", "fonte": "referência",
+     "dica": "Conversa longa é o que mais pesa no custo; veja as métricas de Contexto."},
+    {"id": "erro_ferramenta", "dimensao": "entrega", "nome": "Erro de ferramenta", "meta": 5, "sentido": "menor", "unidade": "%", "fonte": "referência",
+     "dica": "Erro repetido costuma ser instrução errada num agente ou comando que não existe na máquina."},
+    {"id": "sessoes_simultaneas", "dimensao": "entrega", "nome": "Pico médio de sessões simultâneas por dia", "meta": 3, "sentido": "maior", "unidade": "", "fonte": "referência",
+     "dica": "Tarefas independentes podem rodar em paralelo: subagentes em segundo plano ou mais de uma conversa."}
+  ],
+  "nao_medidos": "interrupções, mensagens do usuário por resposta, nível de permissão e edições do arquivo de instruções"
+}
